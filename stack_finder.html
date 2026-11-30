@@ -195,7 +195,14 @@ function renderStack(idx, rx) {
   document.getElementById('elevView').innerHTML = html;
 }
 
-renderStack(0, null);
+const urlFlat = new URLSearchParams(window.location.search).get('flat');
+if (urlFlat) {
+  document.getElementById('flatIn').value = urlFlat;
+  findByNumber();
+} else {
+  renderStack(0, null);
+}
+
 </script>
 </body>
 </html>
