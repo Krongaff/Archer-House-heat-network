@@ -127,7 +127,7 @@ function setScen(s) {
 }
 
 function tick() {
-  off -= 0.2;
+  off -= 0.1;
   document.querySelectorAll('.flow').forEach(function(e) { e.setAttribute('stroke-dashoffset', off); });
   requestAnimationFrame(tick);
 }
