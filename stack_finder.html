@@ -1,4 +1,56 @@
-<script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archer House — Find My Flat's Roofspace Shut-Off Valves</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b0f17; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; padding: 14px; display: flex; flex-direction: column; align-items: center; }
+  .wrap { max-width: 780px; width: 100%; }
+  .top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  h1 { font-size: 17px; color: #fff; }
+  .sub { font-size: 12px; color: #94a3b8; }
+  button { padding: 7px 12px; border: 1px solid #334155; border-radius: 6px; background: #1e293b; color: #cbd5e1; cursor: pointer; font-weight: 600; font-size: 12px; }
+  button:hover { background: #334155; }
+  .picker { background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 12px; margin-bottom: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .picker label { font-size: 13px; font-weight: 600; color: #7dd3fc; }
+  input, select { padding: 8px 11px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 14px; }
+  input { width: 140px; }
+  select { flex: 1; min-width: 210px; }
+  .elevation { background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 14px; }
+  .roof-cap { background: #0f172a; border: 1.5px dashed #38bdf8; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+  .roof-cap h2 { font-size: 14px; color: #7dd3fc; margin-bottom: 4px; }
+  .status { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; }
+  .ok { background: #065f46; color: #6ee7b7; }
+  .todo { background: #7f1d1d; color: #fca5a5; }
+  .v-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .pill { background: #1e293b; border: 1px solid #475569; padding: 4px 8px; border-radius: 4px; font-size: 11px; color: #fde68a; }
+  .floor-box { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #1e293b; border-radius: 6px; margin-bottom: 6px; border-left: 4px solid #475569; font-size: 13px; }
+  .floor-box.mine { background: #064e3b; border-left-color: #10b981; color: #fff; font-weight: 700; }
+  .flr-lbl { font-size: 11px; color: #94a3b8; min-width: 85px; }
+  .floor-box.mine .flr-lbl { color: #a7f3d0; }
+  .note-box { margin-top: 10px; font-size: 12.5px; color: #cbd5e1; background: #1e293b; padding: 10px 12px; border-radius: 6px; border-left: 3px solid #f59e0b; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+   <div>
+  <h1>ARCHER HOUSE — FIND MY FLAT'S ROOFSPACE SHUT-OFF VALVES</h1>
+  <div class="sub">Enter your flat number to see which top-floor roofspace controls your radiators &amp; hot water</div>
+</div>
+    <button onclick="window.location.href='index.html'">← Main Plant</button>
+  </div>
+
+  <div class="picker">
+    <label for="flatIn">Your Flat #:</label>
+    <input type="text" id="flatIn" placeholder="e.g. 72, 16, 40" oninput="findByNumber()">
+    <select id="stackSel" onchange="renderStack(this.selectedIndex)"></select>
+  </div>
+
+  <div class="elevation" id="elevView"></div>
+</div><script>
 const data = new Array(
   { wing: "East Wing", roof: "Flat 72 Roofspace (Surveyed Blueprint)", mapped: true,
     f4: "Flat 72 (Duplex Upper)", f3: "Flats 70, 71 & 72 (Entrance)", f2: "Flats 21 & 22", f1: "Flat 16", f0: "Flat 12",
