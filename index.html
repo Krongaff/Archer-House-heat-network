@@ -242,7 +242,7 @@ function pickIV(id){
   const v=iv72.find(x=>x[0]===id);document.getElementById("ivInfo").innerHTML='<strong style="color:#6ee7b7">'+v[0]+':</strong> '+v[3];
 }
 function showTab(i){for(let k=0;k<4;k++){document.getElementById("btn"+k).className=k===i?"act":"";document.getElementById("tab"+k).className=k===i?"view active":"view";}}
-function loop(){off-=0.9;document.querySelectorAll(".flow").forEach(e=>e.setAttribute("stroke-dashoffset",off));requestAnimationFrame(loop);}
+function loop(){off-=0.2;document.querySelectorAll(".flow").forEach(e=>e.setAttribute("stroke-dashoffset",off));requestAnimationFrame(loop);}
 pickIV("IV72H");loop();
 </script>
 </body>
