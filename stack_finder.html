@@ -159,7 +159,7 @@ function findByNumber() {
   for (let i = 0; i < data.length; i++) {
     const s = data.at(i);
     const all = s.f4 + ' ' + s.f3 + ' ' + s.f2 + ' ' + s.f1 + ' ' + s.f0;
-      if (rx.test(all)) {
+    if (rx.test(all)) {
       sel.selectedIndex = i;
       renderStack(i, rx);
       return;
@@ -199,4 +199,3 @@ renderStack(0, null);
 </script>
 </body>
 </html>
-
