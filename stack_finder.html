@@ -48,100 +48,113 @@
     <input type="text" id="flatIn" placeholder="e.g. 72, 16, 40" oninput="findByNumber()">
     <select id="stackSel" onchange="renderStack(this.selectedIndex)"></select>
   </div>
-
   <div class="elevation" id="elevView"></div>
-</div>
 <script>
 const data = new Array(
   { wing: "East Wing", roof: "Flat 72 Roofspace (Surveyed Blueprint)", mapped: true,
     f4: "Flat 72 (Duplex Upper)", f3: "Flats 70, 71 & 72 (Entrance)", f2: "Flats 21 & 22", f1: "Flat 16", f0: "Flat 12",
     valves: new Array("IV72H/i/J (Flat 72 Tanks)", "IV72K/L/M (Kitchens 72-71-22-16-12)", "IV72C-G (Bathrooms)", "IV72N/P (71 Bed)", "IV72A/B (73 Beds)"),
-    cupboard: "Airing cupboards sit in the central wet-core recess beside the internal stair (3rd/4th duplexes) and at the bathroom/kitchen hallway corner (Flats 70, 71, 21, 22, 16, 12).",
+    cupboard: "3-Duct Layout: Two dark wet-core ducts flank the airing cupboard (courtyard side) for kitchen/bathroom; 3rd square pier duct on outer East wall feeds living room & bedrooms.",
+    crossWall: "Outer East-wall pier drops in Flat 72 roofspace also isolate bedroom drops for Flat 71 (IV72N/P) and Flat 73 (IV72A/B) across the adjacent party walls.",
     note: "Blueprint complete: All 18 valves traced and ready for physical brass tagging." },
   { wing: "East Wing (NW Corner)", roof: "Flat 68 Roofspace", mapped: false,
     f4: "Flat 68", f3: "Flat 69 (+ Lift 2 Lobby)", f2: "Flat 20", f1: "Flat 15", f0: "Flat 11A (+ Bin Store)",
     valves: new Array("IV68 ?? (Unlabelled — Survey & Brass Tags Needed)"),
-    cupboard: "Airing cupboards located in the internal hallway recess adjacent to the bathroom/kitchen core on each level (11A entered via NW ground corridor).",
+    cupboard: "Airing cupboards sit in the internal hallway recess beside the bathroom/kitchen wet core; outer-wall CH pipes run inside the NW corner structural wall.",
+    crossWall: "NW Corner Pier Sharing: Outer-wall CH drops in this corner stack feed adjacent inner rooms of Flat 11/12 (Ground) and Flat 14/16 (1st) through the party wall.",
     note: "Ground floor includes Bin Store; corner stack served via Flat 68 roofspace." },
   { wing: "East Wing", roof: "Flat 73 Roofspace", mapped: false,
     f4: "Flat 73 (Duplex Upper)", f3: "Flats 73 (Entrance) & 74", f2: "Flat 32", f1: "Flat 17", f0: "Flat 23",
     valves: new Array("IV73 ?? (Unlabelled — Survey & Brass Tags Needed)"),
-    cupboard: "Airing cupboards sit beside the internal stair/kitchen core (Flat 73) and in the inner bathroom/kitchen recess (Flats 74, 32, 17, 23).",
-    note: "3rd-floor duplex straddles 2nd-floor Flat 32; bedroom drops partly isolated in Flat 72 roofspace." },
+    cupboard: "3-Duct Layout: Two dark ducts beside the stair/airing cupboard core + 3rd square CH pier projection on the outer East wall.",
+    crossWall: "3rd-floor duplex straddles 2nd-floor Flat 32; northern bedroom CH drop is isolated via IV72A/B in Flat 72's roofspace.",
+    note: "Mid-wing stack with standard outer East-wall pier projection." },
   { wing: "East Wing", roof: "Flat 78 Roofspace", mapped: false,
     f4: "Flat 78", f3: "Flat 75", f2: "Flat 33", f1: "Flat 26", f0: "Flats 24 & 25",
     valves: new Array("IV78 ?? (Unlabelled — Survey & Brass Tags Needed)"),
-    cupboard: "Airing cupboards sit at the inner bathroom/kitchen junction on each floor; Ground floor divides into mirrored cupboards for Flats 24 & 25.",
+    cupboard: "Airing cupboards sit at the inner bathroom/kitchen junction; 3rd square CH duct sits on the outer East wall (Ground divides into mirrored cupboards for 24 & 25).",
+    crossWall: "NE Lift 3 Core Adjacent: Ground-floor Flat 25 and 1st-floor Flat 26 share party-wall CH branches with the adjacent Flat 77 corner pier.",
     note: "Ground floor splits into two units (Flats 24 & 25) beneath Flat 26." },
   { wing: "East Wing (NE Corner)", roof: "Flat 77 Roofspace (+ Roof Tank Room)", mapped: false,
     f4: "Flat 77 (+ Tank Room)", f3: "Flat 76 (+ Lift 3 Lobby)", f2: "Flat 34", f1: "Flats 27 & 28", f0: "Flat 25A (+ Bin Store)",
     valves: new Array("IV77 ?? (Unlabelled — Survey & Brass Tags Needed)"),
     cupboard: "Flat 77 tank cupboard ('TK') sits directly against the NE Roofspace Tank Room wall; lower flats have cupboards adjacent to their internal bathrooms.",
+    crossWall: "NE Corner Pier: Corner/lift-core CH riser feeds adjacent rooms in Flat 25 (Ground) and Flat 26 (1st) through the separating party wall.",
     note: "Adjacent to NE Roofspace Tank Room; 1st floor splits into Flats 27 & 28." },
   { wing: "South Wing", roof: "Flat 80 Roofspace", mapped: false,
     f4: "Flat 80 (Duplex Upper)", f3: "Flats 79 & 80 (Entrance)", f2: "Flat 35", f1: "Flat 29", f0: "Flat 25B (+ Launderette)",
     valves: new Array("IV80 ?? (Unlabelled — Survey & Brass Tags Needed)"),
-    cupboard: "Airing cupboards sit beside the stair/kitchen core (Flat 80) and in the inner bathroom/hallway recess (Flats 79, 35, 29, 25B).",
+    cupboard: "3-Duct Layout: Two dark ducts beside the stair/airing cupboard core + 3rd square CH pier duct on the outer South wall.",
     note: "Ground-floor Flat 25B sits directly beside the Launderette and Lift 3." },
   { wing: "South Wing (Over Boiler Rm)", roof: "Flat 83 Roofspace", mapped: false,
     f4: "Flat 83 (Duplex Upper)", f3: "Flats 81, 82 & 83 (Entrance)", f2: "Flat 36", f1: "Flats 30 & 31", f0: "Boiler Room & Pump Room (No Flats)",
     valves: new Array("IV83 ?? (Unlabelled — Survey & Brass Tags Needed)"),
-    cupboard: "Airing cupboards sit in the inner bathroom/kitchen wet core on 1st–4th floors; no cupboards on Ground (Boiler & Pump Rooms below).",
+    cupboard: "3-Duct Layout on 1st–4th floors (two inner wet-core ducts + outer South-wall pier duct); no airing cupboards on Ground (Boiler & Pump Rooms below).",
     note: "Layout shift: Riser drops terminate at 1st floor above the basement Boiler & Pump Rooms." },
   { wing: "South Wing (Over Gas Rm)", roof: "Flat 84 Roofspace", mapped: false,
     f4: "Flat 84 (Duplex Upper)", f3: "Flats 84 (Entrance) & 85", f2: "Flat 37", f1: "Flat 40", f0: "Gas Meter Room (No Flats)",
     valves: new Array("IV84 ?? (Unlabelled — Survey & Brass Tags Needed)"),
-    cupboard: "Airing cupboards sit beside the stair core (Flat 84) and inner bathroom/kitchen junction (Flats 85, 37, 40); Gas Meter Room occupies Ground below.",
+    cupboard: "3-Duct Layout on 1st–4th floors (inner stair/wet-core ducts + outer South-wall pier duct); Gas Meter Room occupies Ground below Flat 40.",
     note: "Layout shift: Ground floor houses the Gas Meter Room directly beneath Flat 40." },
   { wing: "South Wing", roof: "Flat 86 Roofspace", mapped: false,
     f4: "Flat 86 (Duplex Upper)", f3: "Flats 86 (Entrance) & 87", f2: "Flats 45 & 46", f1: "Flat 41", f0: "Flat 38C",
     valves: new Array("IV86 ?? (Unlabelled — Survey & Brass Tags Needed)"),
-    cupboard: "Airing cupboards sit in the central wet-core recess next to the bathroom/kitchen wall (38C entered from SE ground corridor).",
+    cupboard: "3-Duct Layout: Two inner wet-core ducts beside the airing cupboard + 3rd square CH pier duct on the outer South wall.",
+    crossWall: "SE Lift 4 Core Adjacent: Ground-floor Flat 38C and 1st-floor Flat 41 share party-wall CH branches with the adjacent Flat 88 lift-core riser.",
     note: "2nd floor divides into Flats 45 & 46 above Flat 41 and Flat 38C." },
-  { wing: "South Wing (SE Corner)", roof: "Flat 88 Roofspace", mapped: false,
+      { wing: "South Wing (SE Corner)", roof: "Flat 88 Roofspace", mapped: false,
     f4: "Flat 88 (Duplex Upper)", f3: "Flats 88 & 89 (+ Lift 4)", f2: "Flat 47", f1: "Flat 42", f0: "Flats 38A & 38B (+ Bin Store)",
     valves: new Array("IV88 ?? (Unlabelled — Survey & Brass Tags Needed)"),
-    cupboard: "Airing cupboards sit adjacent to the internal bathroom/kitchen partition on each level (38A & 38B share the SE ground corridor).",
+    cupboard: "Airing cupboards sit adjacent to the internal bathroom/kitchen partition; outer-wall CH drop runs within the Lift 4 / SE corner structural wall.",
+    crossWall: "SE Lift 4 Pier: Riser feeds adjacent rooms in Flat 38C (Ground) and Flat 41 (1st) horizontally through the party wall.",
     note: "SE Corner stairwell stack; ground floor splits into Flats 38A & 38B." },
   { wing: "South-East Corner", roof: "Flat 51 Roofspace", mapped: false,
     f4: "Flat 51", f3: "Flat 52", f2: "Flat 48", f1: "Flat 43", f0: "Flat 38",
     valves: new Array("IV51 ?? (Unlabelled — Survey & Brass Tags Needed)"),
     cupboard: "Airing cupboards align vertically in the inner bathroom/hallway recess across all five single-storey corner flats (51, 52, 48, 43, 38).",
+    crossWall: "Confirmed Cross-Wall Source: Outer-wall CH riser in Flat 38 (and 43/48 above) branches horizontally through the party wall to feed radiators in Flat 39 (and 44/49).",
     note: "Clean 5-flat corner stack (51 → 52 → 48 → 43 → 38)." },
   { wing: "West Wing (Vicarage Cres.)", roof: "Flat 55 Roofspace", mapped: false,
     f4: "Flat 55 (Duplex Upper)", f3: "Flats 53 & 55 (Entrance)", f2: "Flat 49", f1: "Flat 44", f0: "Flat 39 (Resident Porter)",
     valves: new Array("IV55 ?? (Unlabelled — Survey & Brass Tags Needed)"),
-    cupboard: "Airing cupboards sit beside the internal stair/kitchen core (Flat 55) and inner bathroom/kitchen junction (Flats 53, 49, 44, 39).",
+    cupboard: "3-Duct Layout on 3rd/4th duplexes; on Ground–2nd floors (39, 44, 49) the SE stairwell shift removes the outer pier on this side of the party wall.",
+    crossWall: "Confirmed Cross-Wall Feed: Radiator pipes in Flat 39 (and 44/49 above) enter horizontally through the party wall from Flat 38's riser (Flat 51 Roofspace). Isolate BOTH roofspaces to drain!",
     note: "Ground-floor Flat 39 is the Resident Porter's apartment." },
   { wing: "West Wing (Vicarage Cres.)", roof: "Flat 56 Roofspace", mapped: false,
     f4: "Flat 56 (Duplex Upper)", f3: "Flats 54 & 56 (Entrance)", f2: "Flat 50", f1: "Flat 3 (SW Corner)", f0: "Flat 1 (SW Corner)",
     valves: new Array("IV56 ?? (Unlabelled — Survey & Brass Tags Needed)"),
-    cupboard: "Airing cupboards sit in the inner bathroom/kitchen recess; 1st-floor Flat 3 and Ground-floor Flat 1 are large L-shaped SW corner flats.",
+    cupboard: "3-Duct Layout: Inner wet-core ducts beside airing cupboard + outer West-wall pier duct; 1st-floor Flat 3 and Ground-floor Flat 1 are large L-shaped SW corner flats.",
+    crossWall: "Cranked West-Wall Pier: Outer CH riser in Flat 1 (Ground) and Flat 50 (2nd) feeds adjacent rooms in Flat 1A and Flat 6 through the party wall.",
     note: "Quadrant numbering boundary between SE Corner (50) and SW Corner (3, 1)." },
   { wing: "West Wing (SW Corner)", roof: "Flat 58 Roofspace", mapped: false,
     f4: "Flat 58 (Duplex Upper)", f3: "Flats 57 & 58 (Entrance)", f2: "Flats 6 & 7", f1: "Flat 3 (North Wing)", f0: "Flat 1A",
     valves: new Array("IV58 ?? (Unlabelled — Survey & Brass Tags Needed)"),
-    cupboard: "Airing cupboards sit beside the stair core (Flat 58) and inner bathroom/hallway junction (Flats 57, 6, 7, 3, 1A).",
+    cupboard: "Airing cupboards sit beside the stair core (Flat 58) and inner bathroom/hallway junction; outer CH pipes tuck into the thickened cranked wall.",
+    crossWall: "Cranked-Wall Adjacent: Outer radiators in Flat 1A (Ground) and Flat 6 (2nd) share cross-wall CH branches with Flat 1 / Flat 50 (Flat 56 Roofspace).",
     note: "SW Corner stack; 2nd floor splits into Flats 6 & 7 above Flat 3 and Flat 1A." },
   { wing: "North Wing (SW Corner)", roof: "Flat 59 Roofspace", mapped: false,
     f4: "Flat 59", f3: "Flat 60 (+ Lift 1 Lobby)", f2: "Flats 8 & 9", f1: "Flat 4", f0: "Flat 2 (+ Bin Store)",
     valves: new Array("IV59 ?? (Unlabelled — Survey & Brass Tags Needed)"),
     cupboard: "Airing cupboards sit adjacent to the internal bathroom/kitchen wall on all levels (Flat 2 sits beside Lift 1 Motor Room & Bin Store).",
+    crossWall: "SW Lift 1 Core Pier: Outer-wall CH riser in Flat 2 (Ground) and Flat 9 (2nd) feeds adjacent inner rooms of Flat 10 and Flat 18 through the party wall.",
     note: "SW Corner stairwell stack above Lift 1 Motor Room & Bin Store." },
   { wing: "North Wing", roof: "Flat 63 Roofspace", mapped: false,
     f4: "Flat 63 (Duplex Upper)", f3: "Flats 61, 62 & 63 (Entrance)", f2: "Flat 18", f1: "Flat 5", f0: "Flat 10",
     valves: new Array("IV63 ?? (Unlabelled — Survey & Brass Tags Needed)"),
-    cupboard: "Airing cupboards sit beside the internal stair core (Flat 63) and inner bathroom/kitchen recess (Flats 61, 62, 18, 5, 10).",
+    cupboard: "3-Duct Layout: Two dark ducts beside the stair/airing cupboard core + 3rd square CH pier duct on the outer North wall.",
+    crossWall: "Lift 1 Adjacent: Ground-floor Flat 10 and 2nd-floor Flat 18 receive cross-wall CH branches from the Flat 59 / Lift 1 corner pier.",
     note: "Quadrant numbering shifts from SW Corner (5) to NW Corner (18, 10)." },
   { wing: "North Wing", roof: "Flat 66 Roofspace", mapped: false,
     f4: "Flat 66 (Duplex Upper)", f3: "Flats 64, 65 & 66 (Entrance)", f2: "Flat 19", f1: "Flats 13 & 14", f0: "Flat 11",
     valves: new Array("IV66 ?? (Unlabelled — Survey & Brass Tags Needed)"),
-    cupboard: "Airing cupboards sit beside the stair core (Flat 65/66) and inner bathroom/kitchen recess (Flats 64, 19, 13, 14, 11).",
+    cupboard: "3-Duct Layout: Two dark ducts beside the stair/airing cupboard core + 3rd square CH pier duct on the outer North wall.",
+    crossWall: "NW Corner Adjacent: Ground-floor Flat 11 and 1st-floor Flat 14 share party-wall CH branches with the Flat 67 NW corner pier.",
     note: "1st floor splits into Flats 13 & 14 above Ground-floor Flat 11." },
   { wing: "North Wing (NW Corner)", roof: "Flat 67 Roofspace (+ Roof Tank Room)", mapped: false,
     f4: "Flat 67 (+ Tank Room)", f3: "Flat 69 (NW Corner)", f2: "Flat 20", f1: "Flat 15", f0: "Flat 11A (+ EIR)",
     valves: new Array("IV67 ?? (Unlabelled — Survey & Brass Tags Needed)"),
     cupboard: "Flat 67 tank cupboard sits right against the NW Roofspace Tank Room wall; lower flats align in the NW corner bathroom/kitchen wet core.",
+    crossWall: "NW Corner Pier: Feeds adjacent rooms in Flat 11 (Ground) and Flat 14 (1st) through the separating party wall.",
     note: "Adjacent to NW Roofspace Tank Room; shares lower corner stack with Flat 68." }
 );
 
@@ -190,19 +203,16 @@ function renderStack(idx, rx) {
     '</div>';
   });
 
-  html += '<div class="note-box" style="border-left-color:#38bdf8;"><strong>Airing Cupboard / Tank Location:</strong> ' + s.cupboard + '</div>';
+  html += '<div class="note-box" style="border-left-color:#38bdf8;"><strong>3-Duct Layout &amp; Airing Cupboard:</strong> ' + s.cupboard + '</div>';
+  if (s.crossWall) {
+    html += '<div class="note-box" style="border-left-color:#ef4444;background:#2a1215;"><strong style="color:#fca5a5;">⚠️ Cross-Wall Radiator Feed Alert:</strong> ' + s.crossWall + '</div>';
+  }
   html += '<div class="note-box"><strong>Stack &amp; Layout Note:</strong> ' + s.note + '</div>';
   document.getElementById('elevView').innerHTML = html;
 }
 
-const urlFlat = new URLSearchParams(window.location.search).get('flat');
-if (urlFlat) {
-  document.getElementById('flatIn').value = urlFlat;
-  findByNumber();
-} else {
-  renderStack(0, null);
-}
-
+renderStack(0, null);
 </script>
 </body>
 </html>
+
