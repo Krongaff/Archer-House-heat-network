@@ -23,7 +23,9 @@
   .roof-cap h2 { font-size: 14px; color: #7dd3fc; margin-bottom: 4px; }
   .status { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px; }
   .ok { background: #065f46; color: #6ee7b7; }
-  .todo { background: #7f1d1d; color: #fca5a5; }
+   .todo { background: #4c1d95; color: #e9d5ff; border: 1px solid #8b5cf6; margin-top: 8px; }
+  .ok { background: #065f46; color: #6ee7b7; margin-top: 8px; }
+  .loc-banner { background: #dc2626; color: #ffffff; font-size: 11.5px; font-weight: 800; letter-spacing: 0.4px; padding: 5px 10px; border-radius: 5px; display: inline-block; margin-bottom: 6px; text-transform: uppercase; }
   .v-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
   .pill { background: #1e293b; border: 1px solid #475569; padding: 4px 8px; border-radius: 4px; font-size: 11px; color: #fde68a; }
   .floor-box { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #1e293b; border-radius: 6px; margin-bottom: 6px; border-left: 4px solid #475569; font-size: 13px; }
@@ -190,11 +192,11 @@ function renderStack(idx, rx) {
     new Array("Ground", s.f0)
   );
   let html = '<div class="roof-cap">' +
-    '<span class="status ' + (s.mapped ? 'ok' : 'todo') + '">' + (s.mapped ? 'DIGITAL BLUEPRINT COMPLETE — READY FOR BRASS TAGS' : 'UNLABELLED ROOFSPACE — SURVEY & BRASS TAGS NEEDED') + '</span>' +
+    '<div class="loc-banner">📍 YOUR ISOLATION VALVES ARE LOCATED HERE:</div>' +
     '<h2>' + s.roof + ' — ' + s.wing + '</h2>' +
     '<div class="v-pills">' + s.valves.map(function(v) { return '<span class="pill">' + v + '</span>'; }).join('') + '</div>' +
+    '<span class="status ' + (s.mapped ? 'ok' : 'todo') + '">' + (s.mapped ? 'DIGITAL BLUEPRINT COMPLETE — READY FOR BRASS TAGS' : 'UNLABELLED ROOFSPACE — SURVEY & BRASS TAGS NEEDED') + '</span>' +
   '</div>';
-
   rows.forEach(function(r) {
     const hit = rx && rx.test(r.at(1));
     html += '<div class="floor-box' + (hit ? ' mine' : '') + '">' +
